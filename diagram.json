@@ -1,0 +1,27 @@
+{
+  "version": 1, "author": "", "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hx711", "id": "hx", "top": -20, "left": 160, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo", "top": 120, "left": 170, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 260, "left": 0, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 380, "left": 20, "attrs": {} }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["hx:VCC", "esp:3V3", "red", []],
+    ["hx:GND", "esp:GND.1", "black", []],
+    ["hx:DT", "esp:4", "green", []],
+    ["hx:SCK", "esp:5", "purple", []],
+    ["servo:V+", "esp:5V", "red", []],
+    ["servo:GND", "esp:GND.1", "black", []],
+    ["servo:PWM", "esp:18", "orange", []],
+    ["pot1:VCC", "esp:3V3", "red", []],
+    ["pot1:GND", "esp:GND.1", "black", []],
+    ["pot1:SIG", "esp:34", "green", []],
+    ["btn:1.l", "esp:15", "blue", []],
+    ["btn:2.l", "esp:GND.1", "black", []]
+  ],
+  "dependencies": {}
+}
